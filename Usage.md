@@ -137,3 +137,25 @@ else {
      var_dump($cssLinter->getErrors());
 }
 ```
+
+# Customize linter properties
+
+## Allowed indentation chars
+
+By default indentation must be spaces, you can change it to accept another chars (tabulation by example)
+
+```php
+$cssLinter = new \CssLint\Linter();
+
+// Set linter must accept only tabulation as indentation
+$cssLinter->getCssLintProperties()->setAllowedIndentationChars(["\t"]);
+
+$cssLinter->lintString('.button.dropdown::after {
+' . "\t" . 'display: block;
+}'); // true
+
+$cssLinter->lintString('.button.dropdown::after {
+  display: block;
+}'); // false
+
+```
