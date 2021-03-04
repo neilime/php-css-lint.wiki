@@ -2,92 +2,105 @@
 
 ## Display man page
 
-In a terminal, execute :
+In a terminal, execute:
 
-```bash
-$ php vendor/bin/php-css-lint
+```sh
+php vendor/bin/php-css-lint
 ```
 
-Result :
+Result:
 
 ```
 ===========================================================
 
-  ____  _              ____ ____ ____    _     _       _
- |  _ \| |__  _ __    / ___/ ___/ ___|  | |   (_)_ __ | |_
+  ____  _              ____ ____ ____    _     _       _   
+ |  _ \| |__  _ __    / ___/ ___/ ___|  | |   (_)_ __ | |_ 
  | |_) | '_ \| '_ \  | |   \___ \___ \  | |   | | '_ \| __|
- |  __/| | | | |_) | | |___ ___) |__) | | |___| | | | | |_
+ |  __/| | | | |_) | | |___ ___) |__) | | |___| | | | | |_ 
  |_|   |_| |_| .__/   \____|____/____/  |_____|_|_| |_|\__|
-             |_|
+             |_|                                           
 
 ===========================================================
 
-Usage :
-------------------------------------------------------------
-Lint a CSS file :
-bin/php-css-lint css_file_path_to_lint.css
+Usage:
+------
 
-Lint a CSS string :
-scripts/php-css-lint ".test { color: red; }"
-------------------------------------------------------------
+  php-css-lint [--options='{ }'] css_file_or_string_to_lint
+
+Arguments:
+----------
+
+  --options
+    Options (optional), must be a json object:
+     * "allowedIndentationChars" => [" "] or ["\t"]: will override the current property
+     * "constructors": { "property" => bool }: will merge with the current property
+     * "standards": { "property" => bool }: will merge with the current property
+     * "nonStandards": { "property" => bool }: will merge with the current property
+    Example: --options='{ "constructors": {"o" : false}, "allowedIndentationChars": ["\t"] }'
+
+  css_file_or_string_to_lint
+    The CSS file path (absolute or relative) or a CSS string to be linted
+    Example:
+      ./path/to/css_file_path_to_lint.css
+      ".test { color: red; }"
+
+Examples:
+---------
+
+  Lint a CSS file:
+    php-css-lint ./path/to/css_file_path_to_lint.css
+
+  Lint a CSS string:
+    php-css-lint ".test { color: red; }"
+
+  Lint with only tabulation as indentation:
+    php-css-lint --options='{ "allowedIndentationChars": ["\t"] }' ".test { color: red; }"
 ```
 
 ## Lint a file
 
-In a terminal, execute :
+In a terminal, execute:
 
-```bash
-$ bin/php-css-lint /path/to/css/file.css
+```sh
+php vendor/bin/php-css-lint /path/to/not_valid_file.css
 ```
 
-Result :
+Result:
 
 ```
-===========================================================
-
-  ____  _              ____ ____ ____    _     _       _
- |  _ \| |__  _ __    / ___/ ___/ ___|  | |   (_)_ __ | |_
- | |_) | '_ \| '_ \  | |   \___ \___ \  | |   | | '_ \| __|
- |  __/| | | | |_) | | |___ ___) |__) | | |___| | | | | |_
- |_|   |_| |_| .__/   \____|____/____/  |_____|_|_| |_|\__|
-             |_|
-
-===========================================================
-
-# Lint file "/path/to/css/file.css"...
- => File "/path/to/css/file.css" is not valid :
+# Lint CSS file "/path/to/not_valid_file.css"...
+ => CSS file "/path/to/not_valid_file" is not valid:
 
     - Unknown CSS property "bordr-top-style" (line: 8, char: 20)
-    - Unexpected char ":" (line: 15, char: 5)
+    - Unterminated "selector content" (line: 17, char: 0)
 ```
 
 ## Lint a css string
 
-In a terminal, execute :
+In a terminal, execute:
 
-```bash
-$ bin/php-css-lint ".test { color: red; fail }"
+```sh
+php vendor/bin/php-css-lint ".test { color: red; fail }"
 ```
 
-Result :
+Result:
 
 ```
-===========================================================
-
-  ____  _              ____ ____ ____    _     _       _
- |  _ \| |__  _ __    / ___/ ___/ ___|  | |   (_)_ __ | |_
- | |_) | '_ \| '_ \  | |   \___ \___ \  | |   | | '_ \| __|
- |  __/| | | | |_) | | |___ ___) |__) | | |___| | | | | |_
- |_|   |_| |_| .__/   \____|____/____/  |_____|_|_| |_|\__|
-             |_|
-
-===========================================================
-
-# Lint css string...
- => Css string is not valid :
+# Lint CSS string...
+ => CSS string is not valid:
 
     - Unexpected property name token "}" (line: 1, char: 26)
     - Unterminated "property name" (line: 1, char: 26)
+```
+
+# Customize linter properties
+
+## Allowed indentation chars
+
+By default indentation must be spaces, you can change it to accept another chars (tabulation by example)
+
+```sh
+php vendor/bin/php-css-lint --options='{"allowedIndentationChars": ["\t"]}' ".test { color: red; }"
 ```
 
 # In a php script
